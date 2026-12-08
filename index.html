@@ -529,6 +529,40 @@
   .ac-sub { font-size: 0.72rem; color: var(--muted); }
 
   /* ── MOBILE ── */
+  /* HOTEL PERKS (Bennie) */
+  #perks { background: var(--bg-mid); border-top: 1px solid var(--line); }
+  .perks-wrap { max-width: 900px; margin: 0 auto; }
+  .perks-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px; background: var(--line); margin: 48px 0 1px;
+  }
+  .perk-item { background: var(--bg-card); padding: 32px 28px; }
+  .perk-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300;
+    color: var(--accent); line-height: 1; display: block; margin-bottom: 14px;
+  }
+  .perk-item h4 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 400;
+    color: var(--white); margin-bottom: 8px;
+  }
+  .perk-item p { font-size: 0.8rem; color: var(--muted); line-height: 1.75; }
+  .perk-code-box {
+    background: var(--bg-card); padding: 40px 32px; text-align: center;
+  }
+  .perk-code-label {
+    font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent-dim); display: block; margin-bottom: 14px;
+  }
+  .perk-code {
+    font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 400;
+    color: var(--white); letter-spacing: 0.12em; display: block; margin-bottom: 26px;
+    word-break: break-all;
+  }
+  .perk-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .perk-actions button, .perk-actions a { cursor: pointer; }
+  .perk-copied { display: none; color: var(--accent); margin-top: 14px; font-size: 0.8rem; }
+  .perk-fine { font-size: 0.7rem; color: var(--muted); opacity: 0.7; margin-top: 22px; line-height: 1.7; }
+
   @media (max-width: 768px) {
     nav { padding: 22px 24px; }
     .nav-links { display: none; }
@@ -556,6 +590,7 @@
     <li><a href="#search">Search</a></li>
     <li><a href="#concierge">Concierge</a></li>
     <li><a href="#deals">Deals</a></li>
+    <li><a href="#perks">Hotel Perks</a></li>
   </ul>
   <a href="#concierge" class="nav-cta">Request Access</a>
 </nav>
@@ -784,6 +819,45 @@
   </div>
 </section>
 
+<!-- HOTEL PERKS (Bennie) -->
+<!-- To update: change BENNIE_CODE and BENNIE_LINK in the script near the bottom of this file. -->
+<section id="perks">
+  <div class="perks-wrap">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><span>Insider Hotel Rates</span></div>
+    <h2 class="section-title">Hotel Perks,<br><em>Unlocked.</em></h2>
+    <p class="section-sub">I'm an approved Bennie insider. Book with my code and get access to insider pricing of up to 40% off standard hotel rates.</p>
+
+    <div class="perks-grid">
+      <div class="perk-item">
+        <span class="perk-num">01</span>
+        <h4>Copy the code</h4>
+        <p>Grab my Insider Code below, or tap the link to go straight in.</p>
+      </div>
+      <div class="perk-item">
+        <span class="perk-num">02</span>
+        <h4>Create your account</h4>
+        <p>Sign up with Bennie using the code so the insider rates are applied.</p>
+      </div>
+      <div class="perk-item">
+        <span class="perk-num">03</span>
+        <h4>Book &amp; save</h4>
+        <p>Search hotels and book at insider pricing. Savings of up to 40% off standard rates.</p>
+      </div>
+    </div>
+
+    <div class="perk-code-box">
+      <span class="perk-code-label">My Insider Code</span>
+      <span class="perk-code" id="bennie-code">—</span>
+      <div class="perk-actions">
+        <button class="btn-primary" onclick="copyBennieCode()">Copy Code</button>
+        <a class="btn-outline" id="bennie-link" href="#" target="_blank" rel="noopener">Open Bennie</a>
+      </div>
+      <p class="perk-copied" id="bennie-copied">Code copied.</p>
+      <p class="perk-fine">Savings vary by hotel and date. Flight Pass is not affiliated with Bennie; I may earn rewards when you book with my code.</p>
+    </div>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-inner">
@@ -798,6 +872,7 @@
         <li><a href="#search">Search Flights</a></li>
         <li><a href="#concierge">Concierge</a></li>
         <li><a href="#deals">Current Deals</a></li>
+        <li><a href="#perks">Hotel Perks</a></li>
       </ul>
     </div>
     <div class="footer-links">
@@ -815,6 +890,34 @@
   </div>
 </footer>
 
+<script>
+  // ===== BENNIE HOTEL PERKS — edit these two lines =====
+  const BENNIE_CODE = 'YOURCODE';                  // your Insider Code from Bennie
+  const BENNIE_LINK = 'https://REPLACE-WITH-YOUR-BENNIE-LINK'; // your sharing link
+  // =====================================================
+  document.addEventListener('DOMContentLoaded', function () {
+    var c = document.getElementById('bennie-code');
+    var l = document.getElementById('bennie-link');
+    if (c) c.textContent = BENNIE_CODE;
+    if (l) l.href = BENNIE_LINK;
+  });
+  function copyBennieCode() {
+    var done = function () {
+      var m = document.getElementById('bennie-copied');
+      m.style.display = 'block';
+      setTimeout(function () { m.style.display = 'none'; }, 2500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(BENNIE_CODE).then(done).catch(function () { fallbackCopy(); done(); });
+    } else { fallbackCopy(); done(); }
+  }
+  function fallbackCopy() {
+    var t = document.createElement('textarea');
+    t.value = BENNIE_CODE; document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(t);
+  }
+</script>
 <script>
   const RAPID_KEY = 'abb37d3476mshbe8f1e34e95a509p17ba22jsn67e0d1893d8e';
   const RAPID_HOST = 'skyscanner-flights4.p.rapidapi.com';
